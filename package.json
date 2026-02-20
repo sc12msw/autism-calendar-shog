@@ -1,9 +1,9 @@
 {
-  "name": "autism-calendar-sw",
+  "name": "shog-calendar",
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "homepage": "https://sc12msw.github.io/autism-calendar-sw/",
+  "homepage": "https://shog.tojourn.uk/",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

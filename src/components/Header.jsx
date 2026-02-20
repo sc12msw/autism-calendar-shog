@@ -42,7 +42,7 @@ const Header = ({ today, schedule, weeklyEnergyTotal, MAX_WEEKLY_ENERGY }) => {
     <>
       <div className={styles.weeklyTotalContainer}>
         <span className={styles.weeklyTotalLabel}>Weekly Energy:</span>
-        <span className={`${styles.weeklyTotalValue} ${styles.starJediFont}`}>
+        <span className={`${styles.weeklyTotalValue} ${styles.funnelDisplayFont}`}>
           {`${weeklyEnergyTotal}/${MAX_WEEKLY_ENERGY}`}
         </span>
       </div>

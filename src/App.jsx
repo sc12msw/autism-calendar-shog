@@ -20,10 +20,52 @@ function App() {
 
   // Fetch schedule on mount and calculate cumulative energy
   useEffect(() => {
-    fetch('/schedule.json')
-      .then(response => response.json())
-      .then(data => {
-        const rawSchedule = data;
+    fetch('/schedule.csv')
+      .then(response => response.text())
+      .then(csvText => {
+        const rows = csvText.split('\n').filter(row => row.trim() !== '');
+        const headers = rows[0].split(',').map(h => h.trim());
+        
+        const parseRow = (row) => {
+          const result = [];
+          let current = '';
+          let inQuotes = false;
+          for (let i = 0; i < row.length; i++) {
+            const char = row[i];
+            if (char === '"') {
+              if (inQuotes && row[i+1] === '"') {
+                current += '"';
+                i++;
+              } else {
+                inQuotes = !inQuotes;
+              }
+            } else if (char === ',' && !inQuotes) {
+              result.push(current);
+              current = '';
+            } else {
+              current += char;
+            }
+          }
+          result.push(current);
+          return result;
+        };
+
+        const rawSchedule = rows.slice(1).map(row => {
+          const values = parseRow(row);
+          const obj = {};
+          headers.forEach((header, i) => {
+            let val = values[i] ? values[i].trim() : '';
+            if (['startHour', 'startMinute', 'endHour', 'endMinute', 'energy', 'day'].includes(header)) {
+              obj[header] = val !== '' ? parseInt(val, 10) : undefined;
+            } else if (['repeat-weekday', 'repeat-weekend'].includes(header)) {
+              obj[header] = val.toLowerCase() === 'true';
+            } else {
+              obj[header] = val;
+            }
+          });
+          return obj;
+        });
+
         const expandedSchedule = [];
 
         rawSchedule.forEach(event => {

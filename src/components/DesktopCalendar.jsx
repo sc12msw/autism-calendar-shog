@@ -32,7 +32,7 @@ const DesktopCalendar = ({ schedule, today, dailyEnergyTotals, MAX_DAILY_ENERGY 
               return (
                 <th key={dayName} className={`${isCurrentDayHeader} ${styles.dayHeaderWithEnergy}`}>
                   <div className={styles.dayName}>{dayName}</div>
-                  <div className={`${styles.dailyEnergyTotal} ${styles.starJediFont}`}>
+                  <div className={`${styles.dailyEnergyTotal} ${styles.funnelDisplayFont}`}>
                     {`${cumulativeEnergy}/${MAX_DAILY_ENERGY}`}
                   </div>
                 </th>

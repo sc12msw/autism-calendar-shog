@@ -21,11 +21,12 @@
 }
 
 .calendar th {
-    background-color: #3b3b5c; /* Darker header background */
-    color: #a0a0ff; /* Lighter blue for headers */
-    font-family: 'AurekBesh', sans-serif;
-    font-size: 1.1em;
+    background-color: #1a1a1a;
+    color: #c5a3ff; /* Pastel purple */
+    font-family: 'Bangers', sans-serif;
+    font-size: 1.3em;
     text-transform: uppercase;
+    letter-spacing: 0.1em;
 }
 
 .timeHeader {
@@ -33,68 +34,69 @@
 }
 
 .dayHeaderWithEnergy {
-    /* Removed flex properties to avoid unwanted vertical stacking */
-    padding: 0; /* Adjust padding as needed */
+    padding: 10px 5px;
     height: 100%;
 }
 
 .dayName {
-    margin-bottom: 5px; /* Space between day name and energy total */
+    margin-bottom: 8px;
 }
 
 .dailyEnergyTotal {
-    font-size: 1.2em;
+    font-size: 1.3em;
     font-weight: bold;
-    color: #ff69b4; /* A contrasting color for energy, e.g., neon pink */
+    color: #ff85c1; /* More pink */
 }
 
-.starJediFont {
-    font-family: 'StarJedi', sans-serif; /* Apply StarJedi font */
+.funnelDisplayFont {
+    font-family: 'FunnelDisplay', sans-serif;
 }
 
 .calendar td {
-    background-color: #1f1f3a; /* Dark cell background */
-    color: #e0e0e0; /* Off-white for cell text */
-    font-size: 1em;
+    background-color: #121212;
+    color: #e0e0e0;
+    font-size: 1.1em;
 }
 
 .calendar tbody tr:nth-child(even) td {
-    background-color: #252545; /* Slightly different background for even rows */
+    background-color: #1a1a1a;
 }
 
 /* Hover effect */
 .calendar td:hover {
-    background-color: #4a4a6b; /* Hover to match border color */
+    background-color: #333333;
+    color: #ff85c1;
     cursor: pointer;
 }
 
 /* Current Day Highlight */
 .currentDayColumnHeader {
-    background-color: #5d3b7e; /* Darker purple for highlighted header */
-    color: #ff69b4; /* Neon pink for highlighted header text */
-    box-shadow: 0 0 10px rgba(255, 105, 180, 0.7); /* Pink glow */
+    background-color: #c5a3ff; /* Pastel purple active header */
+    color: #121212;
+    box-shadow: 0 0 15px rgba(197, 163, 255, 0.4);
 }
 
 .currentDayColumnCell {
-    background-color: #3f1e5c; /* Dark purple for highlighted cells */
-    color: #ff8cbf; /* Lighter neon pink for highlighted cell text */
-    border-color: #ff69b4; /* Matching border color */
+    background-color: #262626;
+    color: #e0e0e0;
+    border-color: #c5a3ff;
 }
 
 .eventStart {
-    font-family: 'StarJedi', sans-serif; /* Apply StarJedi font to event cells */
-    background-color: #0f4c75; /* Dark blue for events */
-    color: #bbeaff; /* Light blue text for events */
+    font-family: 'FunnelDisplay', sans-serif;
+    background-color: #4d004d; /* Dark pastel purple for events */
+    color: #ff85c1; /* More pink text */
     font-weight: bold;
-    border-left: 3px solid #3282b8; /* Stronger border for event start */
+    border-left: 5px solid #c5a3ff;
 }
 
 .calendar td.currentActiveEvent {
-    background-color: #ff69b4 !important; /* Match nav button hover background */
-    color: #5d3b7e !important; /* Match nav button hover text color */
-    box-shadow: 0 0 15px rgba(255, 105, 180, 0.9) !important; /* Matching pink glow, reduced intensity */
-    border-left: 3px solid #5d3b7e; /* Border matching text color */
-    transform: scale(1.05); /* Slightly larger scale */
-    font-size: 1.15em; /* Slightly larger text */
-    transition: all 0.2s ease-in-out; /* Smooth transition */
+    background-color: #c5a3ff !important; /* Pastel purple for active event */
+    color: #121212 !important;
+    box-shadow: 0 0 20px rgba(197, 163, 255, 0.6) !important;
+    border-left: 5px solid #ffcc00;
+    transform: scale(1.03);
+    font-size: 1.2em;
+    z-index: 10;
+    transition: all 0.2s ease-in-out;
 }

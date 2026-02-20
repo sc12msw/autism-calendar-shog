@@ -1,13 +1,13 @@
-# Autism Star Wars Calendar
+# 70s Disco Roller Skating Calendar
 
-A personalized daily schedule and energy tracking application with a Star Wars theme, designed to assist individuals who benefit from routine and visual schedules. This application aims to provide a clear, engaging, and customizable way to manage daily activities and monitor personal energy levels.
+A personalized daily schedule and energy tracking application with a vibrant 70s Disco Roller Skating theme, designed to assist individuals who benefit from routine and visual schedules. This application aims to provide a clear, engaging, and customizable way to manage daily activities and monitor personal energy levels.
 
 ## Features
 
 *   **Daily/Weekly Schedule Visualization:** Clearly displays daily routines and upcoming events.
 *   **Energy Level Tracking:** Tasks are associated with an "energy" impact, allowing users to track their energy fluctuations throughout the day.
 *   **Customizable Schedule:** Easily modify and manage your entire weekly schedule using a simple JavaScript file.
-*   **Star Wars Theme:** Engaging visual and auditory elements inspired by the Star Wars universe.
+*   **70s Disco Theme:** Engaging visual elements inspired by the disco era and roller skating culture.
 *   **Responsive Design:** Optimized for both desktop and mobile viewing experiences.
 
 ## Technologies Used
@@ -50,24 +50,24 @@ This will open the application in your browser, typically at `http://localhost:5
 
 ## Editing the Schedule
 
-The schedule data is managed through a JavaScript file, making it easy to define and update your weekly routine without directly editing complex JSON.
+The schedule data is managed through a CSV file (`public/schedule.csv`), making it easy to define and update your weekly routine using any spreadsheet editor (like Excel or Google Sheets).
 
-1.  **Edit `scripts/generateSchedule.cjs`:**
-    Open this file in your code editor. You will find a `scheduleDefinitions` array. This is your primary editing surface.
-    *   Use the `createEventBase` helper function to define your event's `title`, `startHour`, `startMinute`, `endHour`, `endMinute`, and `energy` impact.
-    *   **Specify repetition:**
-        *   `repeatType: 'daily'`: For events that occur every day of the week.
-        *   `repeatType: 'weekday'`: For events that occur Monday through Friday.
-        *   `repeatType: 'weekend'`: For events that occur on Saturday and Sunday.
-        *   `day: MONDAY` (or `SUNDAY`, `TUESDAY`, etc.): For events that occur on a specific day of the week.
-    *   The `generateSchedule.cjs` script automatically handles expanding `daily` events into individual day entries and correctly applying `repeat-weekday` or `repeat-weekend` flags for other types.
+1.  **Edit `public/schedule.csv`:**
+    Open this file in your spreadsheet editor or a text editor.
+    *   **title:** The name of the event.
+    *   **startHour / startMinute:** When the event starts (24-hour format).
+    *   **endHour / endMinute:** When the event ends.
+    *   **energy:** The energy impact (positive for gain, negative for drain).
+    *   **day:** The day of the week (0 = Sunday, 1 = Monday, ..., 6 = Saturday). Leave blank if using repeat rules.
+    *   **repeat-weekday:** Set to `true` if the event repeats Monday through Friday.
+    *   **repeat-weekend:** Set to `true` if the event repeats on Saturday and Sunday.
+    *   *Note: If both repeat columns are `true`, the event repeats every day.*
 
-2.  **Generate `schedule.json`:**
-    After making changes to `scripts/generateSchedule.cjs`, run the following command in your terminal:
-    ```bash
-    node scripts/generateSchedule.cjs
-    ```
-    This will process your definitions and update the `public/schedule.json` file, which your application reads.
+### Advanced: Using the Generation Script
+Alternatively, you can edit `scripts/generateSchedule.cjs` and run it to regenerate the CSV:
+```bash
+node scripts/generateSchedule.cjs
+```
 
 ## Deployment to GitHub Pages
 
@@ -80,11 +80,11 @@ This project is configured for easy deployment to GitHub Pages.
     ```
     This command will build your application and push the production-ready code to the `gh-pages` branch of your repository.
 
-### Custom Domain Setup (e.g., `calendar.tojourn.uk`)
+### Custom Domain Setup (e.g., `shog.tojourn.uk`)
 
 If you wish to use a custom domain:
 
-1.  **`public/CNAME` file:** Ensure this file exists in your `public` directory and contains your custom domain (e.g., `calendar.tojourn.uk`). The `npm run deploy` command will automatically copy this file to your `gh-pages` branch.
+1.  **`public/CNAME` file:** Ensure this file exists in your `public` directory and contains your custom domain (e.g., `shog.tojourn.uk`). The `npm run deploy` command will automatically copy this file to your `gh-pages` branch.
 2.  **DNS Configuration:** Go to your domain registrar's DNS settings and add a CNAME record:
     *   **Host/Name:** `calendar` (or your subdomain prefix)
     *   **Target/Value/Points to:** `sc12msw.github.io` (your GitHub Pages primary domain)

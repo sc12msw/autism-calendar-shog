@@ -15,7 +15,7 @@ const MobileCalendar = ({ dayIndex, dayEvents, today, currentDayIndex, onPrev, o
     <div className={styles.mobileCalendarView}>
       <div className={styles.mobileCurrentDayHeaderContainer}>
         <h2 className={styles.mobileCurrentDayHeader}>{dayName}</h2>
-        <div className={`${styles.dailyEnergyTotalMobile} ${styles.starJediFont}`}>
+        <div className={`${styles.dailyEnergyTotalMobile} ${styles.funnelDisplayFont}`}>
           {`${cumulativeEnergy}/${MAX_DAILY_ENERGY}`}
         </div>
       </div>
